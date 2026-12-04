@@ -36,7 +36,10 @@
 		- Сохраните файл index.php
 		- Посмотрите результат в браузере
 		*/ 
+  require_once 'inc/lib.inc.php';
+  require_once 'inc/data.inc.php';
   date_default_timezone_set('Europe/Moscow');
+
   $title = 'Сайт нашей школы';
   $header = "$welcome, Гость!";
   $id = strtolower(strip_tags(trim($_GET['id'] ?? '')));
