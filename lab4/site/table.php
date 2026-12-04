@@ -1,5 +1,14 @@
 <?php
-declare(strict_types=1);
+
+require_once __DIR__ . '/inc/lib.inc.php';
+
+function getPositiveInt(string $key, int $default): int
+{
+	$value = abs((int)($_POST[$key] ?? 0));
+	return $value > 0 ? $value : $default;
+}
+
+
 
 
 function getPositiveInt(string $key, int $default): int
