@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 spl_autoload_register(function (string $className): void {
-    // Преобразуем App\Classes\User -> src/Classes/User.php
     $relativePath = str_replace(['App\\', '\\'], ['src/', '/'], $className) . '.php';
     $file = __DIR__ . '/' . $relativePath;
 
