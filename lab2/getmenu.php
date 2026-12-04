@@ -1,13 +1,5 @@
 <?php
-/**
- * Отрисовывает навигационное меню на основе массива.
- *
- * @param array $menu     Массив пунктов меню. Каждый элемент — ассоциативный
- *                        массив с ключами 'link' (текст пункта) и 'href' (адрес).
- * @param bool  $vertical true — вертикальное меню (по умолчанию),
- *                        false — горизонтальное.
- * @return void
- */
+declare(strict_types=1);
 function getMenu(array $menu, bool $vertical = true): void
 {
     $class = $vertical ? 'menu' : 'menu horizontal';
