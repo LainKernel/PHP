@@ -8,5 +8,17 @@
 	- в строку, преобразуйте её в массив
 - Выводите в цикле список всех посещённых пользователем страниц
 
+// Код для всех страниц - вывод информации о посещенных страницах
 */
+echo '<h2>Список посещённых страниц</h2>';
+
+if (!empty($_SESSION['visited']) && is_array($_SESSION['visited'])) {
+    echo '<ol>';
+    foreach ($_SESSION['visited'] as $page) {
+        echo '<li>' . htmlspecialchars($page) . '</li>';
+    }
+    echo '</ol>';
+}
+
+
 ?>
