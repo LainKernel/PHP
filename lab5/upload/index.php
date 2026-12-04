@@ -7,14 +7,12 @@ $images = [];
 
 if ($files !== false) {
     foreach ($files as $file) {
-        // Пропускаем служебные ссылки на каталоги и сам скрипт index.php
         if ($file === '.' || $file === '..' || $file === 'index.php') {
             continue;
         }
 
         $filePath = __DIR__ . '/' . $file;
 
-        // Проверяем, что это обычный файл и является изображением
         if (is_file($filePath) && str_starts_with((string) mime_content_type($filePath), 'image/')) {
             $images[] = $file;
         }
@@ -69,7 +67,7 @@ if ($files !== false) {
         <div class="gallery">
             <?php foreach ($images as $image): ?>
                 <div class="gallery-item">
-                    <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars($image) ?>">
+                    <img src="<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
             <?php endforeach; ?>
         </div>
