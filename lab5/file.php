@@ -14,11 +14,12 @@ declare(strict_types=1);
   (чтобы избавиться от данных, отправленных методом POST)
 */
 
+
 const USER_FILE = __DIR__ . '/db/users.txt';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $fname = htmlspecialchars(strip_tags(trim($_POST['fname'] ?? '')));
-    $lname = htmlspecialchars(strip_tags(trim($_POST['lname'] ?? '')));
+    $fname = htmlspecialchars(strip_tags(trim((string) ($_POST['fname'] ?? ''))), ENT_QUOTES, 'UTF-8');
+    $lname = htmlspecialchars(strip_tags(trim((string) ($_POST['lname'] ?? ''))), ENT_QUOTES, 'UTF-8');
 
     if ($fname !== '' && $lname !== '') {
         $line = "{$fname} {$lname}" . PHP_EOL;
@@ -45,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <h1>Заполните форму</h1>
 
-<form method="post" action="<?= $_SERVER['PHP_SELF'] ?>">
+<form method="post" action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>">
 
 Имя: <input type="text" name="fname"><br>
 Фамилия: <input type="text" name="lname"><br>
@@ -57,15 +58,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </form>
 
 <?php
-/*
-ЗАДАНИЕ 2
-- Проверьте, существует ли файл с информацией о пользователях
-- Если файл существует, получите все содержимое файла в виде массива строк 
-  с помощью функции file()
-- В цикле выведите все строки данного файла с порядковым номером строки
-- После этого выведите размер файла в байтах.
-*/
-
 if (is_file(USER_FILE)) {
     $lines = file(USER_FILE, FILE_IGNORE_NEW_LINES);
 
