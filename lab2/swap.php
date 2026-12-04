@@ -1,14 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
-/**
- * Меняет местами значения двух переменных, переданных по ссылке.
- *
- * @param mixed $x Первая переменная
- * @param mixed $y Вторая переменная
- * @return void
- */
 $swap = function(&$x, &$y) {
     $temp = $x;
     $x = $y;
