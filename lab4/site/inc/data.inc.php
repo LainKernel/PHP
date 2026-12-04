@@ -1,7 +1,18 @@
 <?php
 
 declare(strict_types=1);
-date_default_timezone_set('Europe/Moscow');
+
+$leftMenu = [
+    ['link' => 'Домой', 'href' => 'index.php'],
+    ['link' => 'О нас', 'href' => 'index.php?id=about'],
+    ['link' => 'Контакты', 'href' => 'index.php?id=contact'],
+    ['link' => 'Таблица умножения', 'href' => 'index.php?id=table'],
+    ['link' => 'Калькулятор', 'href' => 'index.php?id=calc'],
+];
+
+$cols = 10;
+$rows = 10;
+$color = 'yellow';
 
 $hour = (int) date('G');
 if ($hour >= 0 && $hour < 6) {
@@ -15,15 +26,3 @@ if ($hour >= 0 && $hour < 6) {
 } else {
     $welcome = 'Доброй ночи';
 }
-
-$leftMenu = [
-    ['link' => 'Домой', 'href' => 'index.php'],
-    ['link' => 'О нас', 'href' => 'index.php?id=about'],
-    ['link' => 'Контакты', 'href' => 'index.php?id=contact'],
-    ['link' => 'Таблица умножения', 'href' => 'index.php?id=table'],
-    ['link' => 'Калькулятор', 'href' => 'index.php?id=calc'],
-];
-
-$cols = 10;
-$rows = 10;
-$color = 'yellow';
