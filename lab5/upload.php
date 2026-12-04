@@ -20,12 +20,11 @@ declare(strict_types=1);
 - Для проверки типа файла используйте функцию mime_content_type() из модуля Fileinfo
 - Если загружен файл типа "image/jpeg", то с помощью функции move_uploaded_file() переместите его в каталог upload. В качестве имени файла используйте его SHA-256 хеш.
 */
-
    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fupload'])) {
        $file = $_FILES['fupload'];
 
        if ($file['error'] === UPLOAD_ERR_OK) {
-           $fileName = htmlspecialchars($file['name']);
+           $fileName = htmlspecialchars($file['name'], ENT_QUOTES, 'UTF-8');
            $fileSize = $file['size'];
            $tmpName = $file['tmp_name'];
            $mimeType = mime_content_type($tmpName);
@@ -33,7 +32,7 @@ declare(strict_types=1);
 
            echo "<p>Имя файла: <strong>{$fileName}</strong></p>";
            echo "<p>Размер файла: <strong>{$fileSize} байт</strong></p>";
-           echo "<p>Имя временного файла: <strong>" . htmlspecialchars($tmpName) . "</strong></p>";
+           echo "<p>Имя временного файла: <strong>" . htmlspecialchars($tmpName, ENT_QUOTES, 'UTF-8') . "</strong></p>";
            echo "<p>Тип файла (MIME): <strong>{$mimeType}</strong></p>";
            echo "<p>Код ошибки: <strong>{$errorCode}</strong></p>";
 
@@ -62,7 +61,7 @@ declare(strict_types=1);
 
   </div>
   <form enctype="multipart/form-data"
-        action="<?= $_SERVER['PHP_SELF'] ?>" method="post">
+        action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post">
     <p>
       <input type="hidden" name="MAX_FILE_SIZE" value="10485760">
       <input type="file"   name="fupload"><br>
