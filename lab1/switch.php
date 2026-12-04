@@ -1,6 +1,21 @@
 <?php
-$day = 2;
 
+$day = 2;
+switch ($day) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        $result = 'Это рабочий день';
+        break;
+    case 6:
+    case 7:
+        $result = 'Это выходной день';
+        break;
+    default:
+        $result = 'Неизвестный день';
+}
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -11,18 +26,6 @@ $day = 2;
 </head>
 <body>
 	<h1>Конструкция switch</h1>
-	<?php
-    switch(true){
-        case ($day <= 5 and $day >= 1 ):
-            echo 'Это рабочий день';
-            break;
-        case ($day == 6 or $day == 7):
-            echo 'Это выходной день';
-            break;
-        default:
-            echo 'Неизвестный день';
-    }
-	?>
-
+	<p><?= $result ?></p>
 </body>
 </html>
