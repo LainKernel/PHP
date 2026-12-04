@@ -96,7 +96,7 @@ switch($id){
 		include 'calc.php';
 		break;
 	default:
-		include 'index.inc.php'; 
+		include 'inc/index.inc.php'; 
 }
 ?>
   </section>
