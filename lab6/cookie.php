@@ -25,11 +25,12 @@ $visitCounter++;
 
 $lastVisit = '';
 if (isset($_COOKIE['lastVisit'])) {
-    $lastVisit = htmlspecialchars(trim((string) $_COOKIE['lastVisit']));
+    $lastVisit = htmlspecialchars(trim((string) $_COOKIE['lastVisit']), ENT_QUOTES, 'UTF-8');
 }
 
+// Устанавливаем куки на 1 сутки (86400 секунд)
 setcookie('visitCounter', (string) $visitCounter, time() + 86400);
-setcookie('lastVisit', date('d/m/Y H:i:s'), time() + 86400);
+setcookie('lastVisit', date('d-m-Y H:i:s'), time() + 86400);
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -43,15 +44,10 @@ setcookie('lastVisit', date('d/m/Y H:i:s'), time() + 86400);
 <h1>Последний визит</h1>
 
 <?php
-/*
-ЗАДАНИЕ 2
-- Выводите информацию о количестве посещений и дате последнего посещения
-*/
-
 if ($visitCounter === 1) {
     echo '<h2>Добро пожаловать!</h2>';
 } else {
-    echo "<h2>Вы здесь уже {$visitCounter} раз</h2>";
+    echo "<h2>Вы зашли на страницу {$visitCounter} раз</h2>";
     if ($lastVisit !== '') {
         echo "<p>Последнее посещение: {$lastVisit}</p>";
     }
