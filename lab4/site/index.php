@@ -1,4 +1,3 @@
-
 <?php
 		/*
 		ЗАДАНИЕ 1
@@ -36,32 +35,32 @@
 		- Сохраните файл index.php
 		- Посмотрите результат в браузере
 		*/ 
-  require_once 'inc/lib.inc.php';
-  require_once 'inc/data.inc.php';
-  date_default_timezone_set('Europe/Moscow');
+ 
+require_once 'inc/lib.inc.php';
+require_once 'inc/data.inc.php';
 
-  $title = 'Сайт нашей школы';
-  $header = "$welcome, Гость!";
-  $id = strtolower(strip_tags(trim($_GET['id'] ?? '')));
-  switch($id){ 
-    case 'about':
-      $title = 'О сайте';
-      $header = 'О нашем сайте';
-      break;
-    case 'contact':
-      $title = 'Контакты';
-      $header = 'Обратная связь';
-      break;
-    case 'table':
-      $title = 'Таблица умножения';
-      $header = 'Таблица умножения';
-      break;
-    case 'calc':
-      $title = 'Он-лайн калькулятор';
-      $header = 'Калькулятор';
-      break; 
-  }
-  
+// Инициализация заголовков страницы
+$title = 'Сайт нашей школы';
+$header = "$welcome, Гость!";
+$id = strtolower(strip_tags(trim($_GET['id'] ?? '')));
+switch ($id) {
+	case 'about':
+		$title = 'О сайте';
+		$header = 'О нашем сайте';
+		break;
+	case 'contact':
+		$title = 'Контакты';
+		$header = 'Обратная связь';
+		break;
+	case 'table':
+		$title = 'Таблица умножения';
+		$header = 'Таблица умножения';
+		break;
+	case 'calc':
+		$title = 'Он-лайн калькулятор';
+		$header = 'Калькулятор';
+		break;
+}
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -75,8 +74,7 @@
 <body>
   <header>
     <!-- Верхняя часть страницы -->
-    <img src="logo.png" width="130" height="80" alt="Наш логотип" class="logo">
-    <span class="slogan">приходите к нам учиться</span>
+    <?php include 'inc/top.inc.php'; ?>
     <!-- Верхняя часть страницы -->
   </header>
 
@@ -84,43 +82,37 @@
     <!-- Заголовок -->
     <h1><?= $header ?></h1>
     <!-- Заголовок -->
+    <!-- Область основного контента -->
     <?php
-switch($id){
-	case 'about': 
-		include 'about.php';
-		break;
-	case 'contact':
-		include 'contact.php';
-		break;
-	case 'table':
-		include 'table.php';
-		break;
-	case 'calc':
-		include 'calc.php';
-		break;
-	default:
-		include 'inc/index.inc.php'; 
-}
-?>
+    switch ($id) {
+        case 'about':
+            include 'about.php';
+            break;
+        case 'contact':
+            include 'contact.php';
+            break;
+        case 'table':
+            include 'table.php';
+            break;
+        case 'calc':
+            include 'calc.php';
+            break;
+        default:
+            include 'inc/index.inc.php';
+    }
+    ?>
+    <!-- Область основного контента -->
   </section>
   <nav>
     <!-- Навигация -->
-    <h2>Навигация по сайту</h2>
-    <!-- Меню -->
-    <ul>
-      <li><a href='index.php'>Домой</a></li>
-      <li><a href='about.php'>О нас</a></li>
-      <li><a href='contact.php'>Контакты</a></li>
-      <li><a href='table.php'>Таблица умножения</a></li>
-      <li><a href='calc.php'>Калькулятор</a></li>
-    </ul>
-    <!-- Меню -->
+    <?php include 'inc/menu.inc.php'; ?>
     <!-- Навигация -->
   </nav>
   <footer>
     <!-- Нижняя часть страницы -->
-  &copy; Супер Мега Веб-мастер, 2000 &ndash; <?= getdate()['year'] ?>
+    <?php include 'inc/bottom.inc.php'; ?>
     <!-- Нижняя часть страницы -->
   </footer>
 </body>
 </html>
+
