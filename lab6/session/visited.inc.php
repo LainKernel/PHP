@@ -10,15 +10,18 @@
 
 // Код для всех страниц - вывод информации о посещенных страницах
 */
+
+
 echo '<h2>Список посещённых страниц</h2>';
 
 if (!empty($_SESSION['visited']) && is_array($_SESSION['visited'])) {
     echo '<ol>';
     foreach ($_SESSION['visited'] as $page) {
-        echo '<li>' . htmlspecialchars($page) . '</li>';
+        echo '<li>' . htmlspecialchars((string) $page, ENT_QUOTES, 'UTF-8') . '</li>';
     }
     echo '</ol>';
 }
+
 
 
 ?>
