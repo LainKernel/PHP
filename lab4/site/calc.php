@@ -1,23 +1,18 @@
 <?php
-
-declare(strict_types=1);
-
 $result = null;
+$num1Input = '';
+$num2Input = '';
+$operator = '+';
 
-/*
-ЗАДАНИЕ 1
-- Проверьте, была ли корректно отправлена форма
-- Если она была отправлена, отфильтруйте полученные значения
-- В зависимости от оператора производите различные математические действия
-- В случае деления, проверьте, делитель на равенство с нулем (на ноль делить нельзя)
-- Сохраните полученный результат вычисления в переменной
-*/
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $num1 = filter_input(INPUT_POST, 'num1', FILTER_VALIDATE_FLOAT);
-    $num2 = filter_input(INPUT_POST, 'num2', FILTER_VALIDATE_FLOAT);
-    $operator = trim(strip_tags($_POST['operator'] ?? ''));
+    $num1Input = trim((string) ($_POST['num1'] ?? ''));
+    $num2Input = trim((string) ($_POST['num2'] ?? ''));
+    $operator = trim(strip_tags((string) ($_POST['operator'] ?? '+')));
 
-    if ($num1 === false || $num1 === null || $num2 === false || $num2 === null) {
+    $num1 = filter_var($num1Input, FILTER_VALIDATE_FLOAT);
+    $num2 = filter_var($num2Input, FILTER_VALIDATE_FLOAT);
+
+    if ($num1 === false || $num2 === false) {
         $result = 'Ошибка: введите корректные числа!';
     } else {
         $result = match ($operator) {
@@ -32,46 +27,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Калькулятор</title>
-</head>
-<body>
+<!-- Область основного контента -->
+<?php if (isset($result)): ?>
+  <p><strong>Результат: <?= htmlspecialchars($result, ENT_QUOTES, 'UTF-8') ?></strong></p>
+<?php endif; ?>
 
-<h1>Калькулятор</h1>
-
-<?php
-/*
-ЗАДАНИЕ 2
-- Если результат существует, выведите его
-*/
-if (isset($result)) {
-    echo "<p><strong>Результат: {$result}</strong></p>";
-}
-?>
-
-<form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
-
-<p><label for="num1">Число 1</label><br>
-<input type="text" name="num1" id="num1" required></p>
-
-<p><label for="operator">Оператор</label><br>
-<select name="operator" id="operator">
-    <option value="+" selected >+</option>
-    <option value="-">-</option>
-    <option value="*">*</option>
-    <option value="/">/</option>
-</select></p>
-
-<p><label for="num2">Число 2</label><br>
-<input type="text" name="num2" id="num2" required></p>
-
-<button type="submit">Считать!</button>
-
+<form action="<?= htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') ?>" method="post">
+  <label>Число 1:</label>
+  <br>
+  <input name="num1" type="text" value="<?= htmlspecialchars($num1Input, ENT_QUOTES, 'UTF-8') ?>">
+  <br>
+  <label>Оператор: </label>
+  <br>
+  <input name="operator" type="text" value="<?= htmlspecialchars($operator, ENT_QUOTES, 'UTF-8') ?>">
+  <br>
+  <label>Число 2: </label>
+  <br>
+  <input name="num2" type="text" value="<?= htmlspecialchars($num2Input, ENT_QUOTES, 'UTF-8') ?>">
+  <br>
+  <br>
+  <input type="submit" value="Считать">
 </form>
-
-</body>
-</html>
+<!-- Область основного контента -->
