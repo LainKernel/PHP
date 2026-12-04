@@ -1,3 +1,8 @@
+	<?php
+    $name = 'Андрей';
+    $age = 20;
+    ?>
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,13 +14,10 @@
 	<h1>Переменные и вывод</h1>
 
 	<?php
-    $name = 'Андрей';
-    $age = 20;
-
-    echo ("Меня зовут: $name"), PHP_EOL;
-    echo ("Мне $age лет\n"), PHP_EOL;
-    echo 'Тип переменной name: ', gettype($name), PHP_EOL;
-    echo 'Тип переменной age: ', gettype($age),PHP_EOL;
+    echo ("Меня зовут: $name\n");
+    echo ("Мне $age лет\n");
+    echo 'Тип переменной name: ', gettype($name),"\n";
+    echo 'Тип переменной age: ', gettype($age), "\n";
     unset($name, $age);
 	?>
     
