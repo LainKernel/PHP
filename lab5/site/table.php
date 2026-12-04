@@ -1,16 +1,18 @@
 <?php
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-	$cols = abs((int) ($_POST['cols'] ?? 0));
-	$rows = abs((int) ($_POST['rows'] ?? 0));
-	$color = trim(strip_tags($_POST['color'] ?? ''));
-}
-$cols = ($cols) ? $cols : 10;
-$rows = ($rows) ? $rows : 10;
-$color = ($color) ? $color : '#ffff00';
-?>
+require_once __DIR__ . '/inc/lib.inc.php';
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $cols = abs((int) ($_POST['cols'] ?? 10));
+    $rows = abs((int) ($_POST['rows'] ?? 10));
+    $color = trim(strip_tags((string) ($_POST['color'] ?? '#ffff00')));
+}
+
+$cols = !empty($cols) ? $cols : 10;
+$rows = !empty($rows) ? $rows : 10;
+$color = !empty($color) ? $color : '#ffff00';
+?>
 <!-- Область основного контента -->
-<form action="<?= $_SERVER['REQUEST_URI'] ?>" method="POST">
+<form action="<?= htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') ?>" method="POST">
   <label>Количество колонок: </label>
   <br>
   <input name="cols" type="text" value="<?= $cols ?>">
@@ -21,7 +23,7 @@ $color = ($color) ? $color : '#ffff00';
   <br>
   <label>Цвет: </label>
   <br>
-  <input name="color" type="color" value="<?= htmlspecialchars($color) ?>" list="listColors">
+  <input name="color" type="color" value="<?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>" list="listColors">
   <datalist id="listColors">
     <option>#ff0000</option>
     <option>#00ff00</option>
