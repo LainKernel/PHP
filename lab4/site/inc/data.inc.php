@@ -1,9 +1,9 @@
 <?php
 
 declare(strict_types=1);
+date_default_timezone_set('Europe/Moscow');
 
-$hour = getdate()['hours'];
-
+$hour = (int) date('G');
 if ($hour >= 0 && $hour < 6) {
     $welcome = 'Доброй ночи';
 } elseif ($hour >= 6 && $hour < 12) {
