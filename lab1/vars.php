@@ -13,10 +13,10 @@
 <body>
 	<h1>Переменные и вывод</h1>
 
-	<p>Меня зовут: <?= $name ?><br></p>
-	<p>Мне: <?= $age ?> лет<br></p>
-	<p>Тип переменной name: <?= gettype($name) ?><br></p>
-	<p>Тип переменной age: <?= gettype($age) ?><br></p>
+	<p>Меня зовут: <?= $name ?></p>
+	<p>Мне: <?= $age ?> лет</p>
+	<p>Тип переменной name: <?= gettype($name) ?></p>
+	<p>Тип переменной age: <?= gettype($age) ?></p>
 
 </body>
 </html>
