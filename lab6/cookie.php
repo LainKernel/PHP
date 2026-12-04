@@ -28,7 +28,6 @@ if (isset($_COOKIE['lastVisit'])) {
     $lastVisit = htmlspecialchars(trim((string) $_COOKIE['lastVisit']));
 }
 
-// Устанавливаем куки на 1 сутки (86400 секунд)
 setcookie('visitCounter', (string) $visitCounter, time() + 86400);
 setcookie('lastVisit', date('d/m/Y H:i:s'), time() + 86400);
 ?>
