@@ -2,14 +2,12 @@
 $resultMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $subject = trim(strip_tags($_POST['subject'] ?? ''));
-    $body = trim(strip_tags($_POST['body'] ?? ''));
+    $subject = trim(strip_tags((string) ($_POST['subject'] ?? '')));
+    $body = trim(strip_tags((string) ($_POST['body'] ?? '')));
 
     if ($subject !== '' && $body !== '') {
-        // Укажите здесь ваш реальный рабочий e-mail
-        $to = '01lain03@gmail.com';
+        $to = 'your_email@example.com';
 
-        // Дополнительные заголовки с указанием отправителя и кодировки UTF-8
         $headers = [
             'From' => 'admin@center.ogu',
             'Reply-To' => 'admin@center.ogu',
@@ -31,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <address>123456 Москва, Малый Американский переулок 21</address>
 <h3>Задайте вопрос</h3>
 <?= $resultMessage ?>
-<form action="<?= $_SERVER['REQUEST_URI'] ?>" method="post">
+<form action="<?= htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') ?>" method="post">
   <label>Тема письма: </label>
   <br>
   <input name="subject" type="text" size="50">
