@@ -1,5 +1,4 @@
 <?php
-declare(strict_types=1);
 $leftMenu = [
     ['link' => 'Домой', 'href' => 'index.php'],
     ['link' => 'О нас', 'href' => 'about.php'],
