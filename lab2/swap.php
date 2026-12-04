@@ -23,13 +23,12 @@ function map(array $array, callable $callback): array
 
 $numbers = [1, 2, 3, 4, 5];
 $squares = map($numbers, fn($x) => $x * $x);
-// Проверка задания 1
 $a = 5;
 $b = 8;
 $swap($a, $b);
 
-var_dump(5 === $b); // bool(true)
-var_dump(8 === $a); // bool(true)
+var_dump(5 === $b); 
+var_dump(8 === $a); 
 ?>
 <!DOCTYPE html>
 <html lang="ru">
