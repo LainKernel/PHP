@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+date_default_timezone_set('Europe/Moscow');
+
 $leftMenu = [
     ['link' => 'Домой', 'href' => 'index.php'],
     ['link' => 'О нас', 'href' => 'index.php?id=about'],
@@ -12,7 +14,7 @@ $leftMenu = [
 
 $cols = 10;
 $rows = 10;
-$color = 'yellow';
+$color = '#ffff00';
 
 $hour = (int) date('G');
 if ($hour >= 0 && $hour < 6) {
