@@ -1,36 +1,29 @@
 <?php
-
 declare(strict_types=1);
 
-function drawTable(int $cols = 10, int $rows = 10, string $color = '#ffff00'): int
+function drawTable(int $cols = 5, int $rows = 5, string $color = '#ff0000'): void
 {
-    static $count = 0;
-    $count++;
-
-    echo '<table>';
-    for ($r = 1; $r <= $rows; $r++) {
-        echo '<tr>';
-        for ($c = 1; $c <= $cols; $c++) {
-            if ($r === 1 || $c === 1) {
-                echo '<th style="background-color: ' . htmlspecialchars($color) . ';">' . ($r * $c) . '</th>';
-            } else {
-                echo '<td>' . ($r * $c) . '</td>';
-            }
-        }
-        echo '</tr>';
-    }
-    echo '</table>';
-
-    return $count;
+	echo '<table>';
+	for ($tr = 1; $tr <= $rows; $tr++) {
+		echo '<tr>';
+		for ($td = 1; $td <= $cols; $td++) {
+			if ($tr == 1 || $td == 1) {
+				echo '<th style="background-color: ' . htmlspecialchars($color, ENT_QUOTES, 'UTF-8') . ';">' . ($tr * $td) . '</th>';
+			} else {
+				echo '<td>' . ($tr * $td) . '</td>';
+			}
+		}
+		echo '</tr>';
+	}
+	echo '</table>';
 }
 
-function getMenu(array $menu, bool $vertical = true): void
+function getMenu(array $items = []): void
 {
-    $style = $vertical ? '' : ' style="display: inline; margin-right: 15px;"';
-
-    echo '<ul>';
-    foreach ($menu as $item) {
-        echo "<li{$style}><a href='{$item['href']}'>{$item['link']}</a></li>";
-    }
-    echo '</ul>';
+	echo '<ul>';
+	foreach ($items as $link => $title) {
+		echo '<li><a href="' . htmlspecialchars($link, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</a></li>';
+	}
+	echo '</ul>';
 }
+?>
