@@ -14,7 +14,8 @@ require_once 'inc/data.inc.php';
 <body>
   <header>
     <!-- Верхняя часть страницы -->
-    <?php include 'inc/top.inc.php'; ?>
+    <img src="logo.png" width="130" height="80" alt="Наш логотип" class="logo">
+    <span class="slogan">приходите к нам учиться</span>
     <!-- Верхняя часть страницы -->
   </header>
   <section>
@@ -34,30 +35,36 @@ require_once 'inc/data.inc.php';
       <label>Цвет: </label>
       <br>
       <input name='color' type='color' value='#ff0000' list="listColors">
-      <datalist id="listColors">
-        <option>#ff0000</option>
-        <option>#00ff00</option>
-        <option>#0000ff</option>
-      </datalist>
+	<datalist id="listColors">
+		<option>#ff0000</option>
+		<option>#00ff00</option>
+		<option>#0000ff</option>
+	</datalist>
       <br>
       <br>
       <input type='submit' value='Создать'>
     </form>
     <br>
     <!-- Таблица -->
-    <?php getTable($cols, $rows, $color); ?>
+    <?php getTable(6, 8, 'lightgreen'); ?>
     <!-- Таблица -->
     <!-- Область основного контента -->
   </section>
   <nav>
     <h2>Навигация по сайту</h2>
     <!-- Меню -->
-    <?php getMenu($leftMenu); ?>
+    <ul>
+      <li><a href='index.php'>Домой</a></li>
+      <li><a href='about.php'>О нас</a></li>
+      <li><a href='contact.php'>Контакты</a></li>
+      <li><a href='table.php'>Таблица умножения</a></li>
+      <li><a href='calc.php'>Калькулятор</a></li>
+    </ul>
     <!-- Меню -->
   </nav>
   <footer>
     <!-- Нижняя часть страницы -->
-    <?php include 'inc/bottom.inc.php'; ?>
+    &copy; Супер Мега Веб-мастер, 2000 &ndash; 20xx
     <!-- Нижняя часть страницы -->
   </footer>
 </body>
