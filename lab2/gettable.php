@@ -1,15 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
-/**
- *
- *
- * @param int $cols Количество столбцов таблицы
- * @param int $rows Количество строк таблицы
- * @param string $color Цвет фона первой строки и первого столбца (CSS-значение)
- * @return int Общее количество вызовов функции
- */
 function getTable(int $cols = 5, int $rows = 5, string $color = 'yellow'): int
 {
     static $count = 0;
