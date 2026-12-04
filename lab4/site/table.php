@@ -1,47 +1,51 @@
 <?php
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-	$cols = abs((int) ($_POST['cols'] ?? 0));
-	$rows = abs((int) ($_POST['rows'] ?? 0));
-	$color = trim(strip_tags($_POST['color'] ?? ''));
+declare(strict_types=1);
+
+
+function getPositiveInt(string $key, int $default): int
+{
+	$value = abs((int)($_POST[$key] ?? 0));
+	return $value > 0 ? $value : $default;
 }
-$cols = 10;
-$rows = 10;
+
+function getColor(string $key, string $default): string
+{
+	$value = trim(strip_tags((string)($_POST[$key] ?? '')));
+	return $value !== '' ? $value : $default;
+}
+
+$cols  = 10;
+$rows  = 10;
 $color = '#ffff00';
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-	$cols = abs((int) ($_POST['cols'] ?? 10));
-	$rows = abs((int) ($_POST['rows'] ?? 10));
-	$color = trim(strip_tags($_POST['color'] ?? '#ffff00'));
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+	$cols  = getPositiveInt('cols', 10);
+	$rows  = getPositiveInt('rows', 10);
+	$color = getColor('color', '#ffff00');
 }
-$cols = $cols ?: 10;
-$rows = $rows ?: 10;
-$color = $color ?: '#ffff00';
 ?>
-
-<!-- Область основного контента -->
-<form action="<?= $_SERVER['REQUEST_URI'] ?>" method="POST">
-  <label>Количество колонок: </label>
-  <br>
-  <input name="cols" type="text" value="<?= $cols ?>">
-  <br>
-  <label>Количество строк: </label>
-  <br>
-  <input name="rows" type="text" value="<?= $rows ?>">
-  <br>
-  <label>Цвет: </label>
-  <br>
-  <input name="color" type="color" value="<?= htmlspecialchars($color) ?>" list="listColors">
-  <datalist id="listColors">
-    <option>#ff0000</option>
-    <option>#00ff00</option>
-    <option>#0000ff</option>
-  </datalist>
-  <br>
-  <br>
-  <input type="submit" value="Создать">
+<form method="post" action="<?=htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8')?>">
+	<label>Количество колонок: </label>
+	<br>
+	<input name="cols" type="number" min="1" step="1" required value="<?=htmlspecialchars((string)$cols, ENT_QUOTES, 'UTF-8')?>">
+	<br>
+	<label>Количество строк: </label>
+	<br>
+	<input name="rows" type="number" min="1" step="1" required value="<?=htmlspecialchars((string)$rows, ENT_QUOTES, 'UTF-8')?>">
+	<br>
+	<label>Цвет: </label>
+	<br>
+	<input name="color" type="color" value="<?=htmlspecialchars($color, ENT_QUOTES, 'UTF-8')?>" list="listColors">
+	<datalist id="listColors">
+		<option>#ff0000</option>
+		<option>#00ff00</option>
+		<option>#0000ff</option>
+	</datalist>
+	<br>
+	<br>
+	<input type="submit" value="Создать">
 </form>
 <br>
 <!-- Таблица -->
 <?php drawTable($cols, $rows, $color); ?>
 <!-- Таблица -->
-<!-- Область основного контента -->
