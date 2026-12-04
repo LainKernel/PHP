@@ -13,13 +13,10 @@
 <body>
 	<h1>Переменные и вывод</h1>
 
-	<?php
-    echo ("Меня зовут: $name\n");
-    echo ("Мне $age лет\n");
-    echo 'Тип переменной name: ', gettype($name),"\n";
-    echo 'Тип переменной age: ', gettype($age), "\n";
-    unset($name, $age);
-	?>
-    
+	<p>Меня зовут: <?= $name ?><br></p>
+	<p>Мне: <?= $age ?> лет<br></p>
+	<p>Тип переменной name: <?= gettype($name) ?><br></p>
+	<p>Тип переменной age: <?= gettype($age) ?><br></p>
+
 </body>
 </html>
