@@ -1,5 +1,5 @@
 <?php
-// Открываем сессию
+error_reporting(E_ALL & ~E_DEPRECATED);
 ini_set("session.use_only_cookies", "0");
 ini_set("session.use_trans_sid", "1");
 session_start();
