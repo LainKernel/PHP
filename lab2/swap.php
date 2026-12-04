@@ -1,6 +1,4 @@
 <?php
-
-declare(strict_types=1);
 $swap = function(&$x, &$y) {
     $temp = $x;
     $x = $y;
