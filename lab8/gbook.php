@@ -13,7 +13,7 @@ function clearData(mysqli $link, string $data): string
 $link = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if (!$link) {
-    die('Ошибка подключения к БД: ' . mysqli_connect_error());
+    die('Ошибка подключени к БД: ' . mysqli_connect_error());
 }
 
 
