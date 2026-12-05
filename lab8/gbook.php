@@ -78,7 +78,7 @@ mysqli_close($link);
 
 if ($result) {
     $count = mysqli_num_rows($result);
-    echo "<p>Всего записей в гостевой книге: <strong>$count</strong></p>";
+    echo "<p>Записей в гостевой книге: $count</p>";
 
     while ($row = mysqli_fetch_assoc($result)) {
         $id = (int)$row['id'];
